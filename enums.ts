@@ -1,0 +1,5 @@
+export enum STACK_TYPES {
+    STANDARD = 'STANDARD',
+    SPECIAL = 'SPECIAL',
+    REJECTED = 'REJECTED',
+}
