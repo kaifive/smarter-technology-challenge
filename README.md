@@ -1,27 +1,46 @@
-# smarter-technology-challenge
+# Smarter Technology Challenge
 
-### Execution Instructions
+My solution to a take-home coding challenge: a package-sorting function for a
+robotic arm, in TypeScript with a randomized Jest test suite.
 
-Install project dependencies: ```npm install```\
-Run test suite: ```npm run test```
+## Run it
 
-### Objective
+```bash
+npm install
+npm test
+```
 
-Imagine you work in Smarter Technology’s robotic automation factory, and your objective is to write a function for one of its robotic arms that will dispatch the packages to the correct stack according to their volume and mass.
+## The problem
 
-### Rules
+Imagine you work in Smarter Technology's robotic automation factory. Your job
+is to write a function for one of its robotic arms that sends each package to
+the correct stack based on its volume and mass.
 
-Sort the packages using the following criteria:
+A package is:
 
-- A package is **bulky** if its volume (Width x Height x Length) is greater than or equal to 1,000,000 cm³ or when one of its dimensions is greater or equal to 150 cm.
-- A package is **heavy** when its mass is greater or equal to 20 kg.
+- **bulky** if its volume (width × height × length) is at least 1,000,000 cm³,
+  or any one dimension is at least 150 cm
+- **heavy** if its mass is at least 20 kg
 
-You must dispatch the packages in the following stacks:
+Packages go to one of three stacks:
 
-- **STANDARD**: standard packages (those that are not bulky or heavy) can be handled normally.
-- **SPECIAL**: packages that are either heavy or bulky can't be handled automatically.
-- **REJECTED**: packages that are **both** heavy and bulky are rejected.
+| Stack | Rule |
+|-------|------|
+| `STANDARD` | neither bulky nor heavy |
+| `SPECIAL` | bulky or heavy, but not both |
+| `REJECTED` | both bulky and heavy |
 
-### Implementation
+The function is `sort(width, height, length, mass)`, with dimensions in
+centimeters and mass in kilograms. It returns the name of the stack.
 
-Implement the function **`sort(width, height, length, mass)`** (units are centimeters for the dimensions and kilogram for the mass). This function must return a string: the name of the stack where the package should go.
+## The solution
+
+- [`sort.ts`](sort.ts): the function. It works out `isBulky` and `isHeavy`
+  once and returns the stack from those two flags.
+- [`constants.ts`](constants.ts) and [`enums.ts`](enums.ts): the thresholds and
+  stack names, so no magic numbers sit in the logic.
+- [`sort.test.ts`](sort.test.ts): generates 100 random packages for each case
+  (standard, high volume, one long side, heavy, rejected) and checks every one
+  lands in the right stack.
+- [`payloadGenerators.ts`](payloadGenerators.ts): builds those random packages
+  inside each rule's limits.
